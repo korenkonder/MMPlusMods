@@ -85,7 +85,7 @@ namespace rndr {
             int32_t field_4C0;
             p_dx_render_target render_targets[3];
             float_t image_quality;
-            int32_t field_4E4;
+            int32_t draw_mode; // 0: Draw, 1: Draw & CopyResource to Pause tex, 2: skip Draw & use Pause tex
             int32_t flags;
             p_dx_query_occlusion lens_shaft_query[3];
             p_dx_query_occlusion lens_flare_query[3];
@@ -101,7 +101,8 @@ namespace rndr {
             int32_t exposure_query_index;
             bool field_9D8;
             p_dx_texture lens_texture[3];
-            float_t field_9F8[2];
+            float_t field_9F8;
+            float_t lut_gamma; // see also: gamma & gamma_rate
 
             void draw_npr_frame(render_data_context& rend_data_ctx, float_t width_scale, float_t height_scale,
                 p_dx_texture* contour_color_texture, p_dx_texture* contour_depth_texture,
